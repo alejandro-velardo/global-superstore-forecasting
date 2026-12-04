@@ -7,7 +7,8 @@ incorrect/suboptimal AI output (and how you caught it) is **required**.
 | # | Date | Member | Tool | Scope | Prompt (short) | What we kept / changed | AI error? How detected & fixed |
 |---|---|---|---|---|---|---|---|
 | 1 | 2026-11-12 | Alejandro | Claude (Cowork) | Repo scaffolding | "Create an initial repo for the Global Superstore project from the assignment PDF" | Repo structure, `src/superstore` modules, tests, report skeleton. Reviewed by: _TBD_ | Yes — first date parser used `format="mixed"`, which silently swapped day/month on some US-style rows (`11/8/2016` → 11 Aug). Caught by unit test `test_parse_dates_detects_monthfirst`; fixed by inferring a single format per column. |
-| 2 | | | | | | | |
+| 2 | 2026-12-04 | Mireia | Claude (Claude Code) | Code generation, data preparation | "Create my branch from Paula's cleaning and build the notebook with the exploration I need for the margin model (correlations, discount curve, discount effect by sub-category and season) and the encoding/scaling pipeline" | `notebooks/03_margin_model.ipynb` (sections 1–3) and figures `M_*.png`. Models (section 4) still to be written by me. Reviewed by: Mireia _TBD_ | Yes — the first version used `category` + `sub_category` and `market` + `market_region` together with sales, list price and shipping cost in the linear model. Detected by checking correlations (sales–shipping cost 0.91) and that each sub-category belongs to one category (nested variables, redundant coefficients). Fixed with separate predictor sets for linear and tree-based models. |
+| 3 | | | | | | | |
 
 ## Scope categories
 code generation · refactoring · bug fixing · visualisation ideas · theory explanation · writing/editing · literature
