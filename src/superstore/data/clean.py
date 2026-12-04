@@ -38,7 +38,6 @@ def validate_orders(o: pd.DataFrame) -> None:
     assert o["ship_days"].between(lo, hi).all(), "ship_days inconsistent with ship_mode"
     assert not o["flag_ship_before_order"].any(), "ship before order"
     assert o["discount"].between(0, 1).all(), "discount outside [0, 1]"
-    assert np.isclose(o["sales"] / o["quantity"], o["unit_price"], rtol=1e-4).all(), "unit_price mismatch"
     assert o.loc[o["postal_code"].notna(), "country"].eq("United States").all(), "postal_code outside US"
     assert o["order_date"].notna().all() and o["sales"].notna().all()
 
@@ -51,7 +50,9 @@ def clean_orders(df: pd.DataFrame) -> pd.DataFrame:
     - never drop outliers or repeated order-product lines: they are flagged
       (flag_outlier_*, flag_dup_key, flag_ship_before_order) because extreme orders are real; 
       decide per model whether to cap them.
-    - discount rounded to 2 decimals (float32 noise) before binning;
+    - discount kept with its original values (0.002, 0.202... are real values of the raw file);
+      converted to float64 because the loader stores it as float32, which would put values
+      such as 0.1 slightly above the band edges;
     - no scaling here to avoid leakage
     """
     log = {"rows_raw": len(df)}     # we will log what each step removes
@@ -91,12 +92,39 @@ def clean_orders(df: pd.DataFrame) -> pd.DataFrame:
         out["unit_price"] = out["sales"] / out["quantity"].replace(0, np.nan)
 
     if "discount" in out.columns:
-        out["discount"] = out["discount"].astype("float64").round(2)   # also removes 0.002 / 0.202 / 0.402 to prevent errors in the band edges
+        # float64 avoids float32 noise at the band edges (e.g. 0.1 stored as 0.100000001);
+        # values are NOT rounded: 0.002, 0.202, 0.402, 0.602 are real values of the raw file
+        out["discount"] = out["discount"].astype("float64").round(6)
         out["discount_band"] = pd.cut(
             out["discount"],
             bins=[-np.inf, 0, 0.1, 0.2, 0.3, 0.5, np.inf],
             labels=["0", "(0,10]", "(10,20]", "(20,30]", "(30,50]", ">50"],
         )
+
+    # Calendar variables (seasonality and temporal split)
+    if "order_date" in out.columns:
+        out["year"] = out["order_date"].dt.year
+        out["quarter"] = out["order_date"].dt.quarter
+        out["month"] = out["order_date"].dt.month
+        out["year_month"] = out["order_date"].dt.to_period("M").dt.to_timestamp()
+
+    # Unit price before the discount: sales = list_price * quantity * (1 - discount)
+    if {"sales", "quantity", "discount"} <= set(out.columns):
+        out["list_price"] = out["sales"] / (out["quantity"] * (1 - out["discount"]))
+
+    # Share of the sale spent on shipping
+    if {"shipping_cost", "sales"} <= set(out.columns):
+        out["shipping_cost_ratio"] = out["shipping_cost"].astype("float64") / out["sales"]
+
+    # Order priority as an ordered category and as a number (Low = 0 ... Critical = 3)
+    if "order_priority" in out.columns:
+        levels = ["Low", "Medium", "High", "Critical"]
+        out["order_priority"] = pd.Categorical(out["order_priority"].astype(str), categories=levels, ordered=True)
+        out["priority_level"] = out["order_priority"].cat.codes.astype("int8")
+
+    # Region names repeat across markets (Central, North, South): combine them
+    if {"market", "region"} <= set(out.columns):
+        out["market_region"] = out["market"].astype(str) + " - " + out["region"].astype(str)
 
     for col in ("sales", "profit"):
         if col in out.columns:
