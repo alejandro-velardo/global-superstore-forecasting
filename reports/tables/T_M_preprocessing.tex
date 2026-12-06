@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Preparation of the predictors. Fitted on the training years (2011--2013) only.}
+\label{tab:m_preprocessing}
+\begin{tabular}{p{6.2cm}ll}
+\toprule
+Variables & Linear models & Tree-based models \\
+\midrule
+Categories without order (market, sub-category, segment, ship mode, quarter) & One-hot, one level dropped & One-hot \\
+Priority (Low $<$ Medium $<$ High $<$ Critical) & Number 0-3, scaled & Number 0-3 \\
+Skewed amounts (sales; trees also list price and shipping cost) & Logarithm, scaled & Logarithm \\
+Other numbers (discount, quantity, shipping-cost ratio, days to ship) & Scaled & As they are \\
+\bottomrule
+\end{tabular}
+\end{table}

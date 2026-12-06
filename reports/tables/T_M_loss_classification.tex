@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Will an order line lose money (margin below 0)? Results on the test year (2014). Best value in bold.}
+\label{tab:m_loss_classification}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Correct (\%) & Losses detected (\%) & False alarms (\%) & ROC AUC \\
+\midrule
+M3 regression (sign of predicted margin) & 93.2 & 80.0 & \textbf{2.5} & -- \\
+M4 regression (sign of predicted margin) & \textbf{93.5} & 82.6 & 3.0 & -- \\
+M6a Logistic regression & 92.1 & \textbf{89.2} & 7.0 & 0.976 \\
+M6b Random forest classifier & 92.7 & 87.8 & 5.7 & \textbf{0.981} \\
+\bottomrule
+\end{tabular}
+\end{table}
