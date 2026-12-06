@@ -20,4 +20,5 @@ final report.
 | 5 | Results on 2014 (figure `F_forecast_2014.png`) and limitations | 5 |
 
 It reuses the project code in `src/superstore` (`aggregate_panel`, `add_calendar_features`, `add_lag_features`,
-evaluation metrics). Figures are saved in `reports/figures/`.
+evaluation metrics). Figures are saved in `reports/figures/` (`F_*.png`) and LaTeX tables in `reports/tables/`
+(`T_F_*.tex`); see `reports/figures_and_tables.md`.

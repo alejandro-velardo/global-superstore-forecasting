@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Forecast error on the 12 months of the test year (2014). MAE and RMSE in USD. Best value in bold.}
+\label{tab:f_results}
+\begin{tabular}{lrrr}
+\toprule
+Model & MAE & RMSE & MAPE (\%) \\
+\midrule
+Seasonal naive & 74,510 & 90,876 & 19.4 \\
+Trend + month regression & \textbf{39,269} & \textbf{55,870} & \textbf{9.3} \\
+Gradient boosting (lags) & 66,692 & 84,489 & 16.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
