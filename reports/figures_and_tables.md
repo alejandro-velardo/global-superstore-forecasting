@@ -19,7 +19,7 @@ All files are produced by the notebooks (run them again and they are overwritten
 | `tables/T_M_preprocessing.tex` | Encoding and scaling of each group of variables | 3.3 |
 | `tables/T_M_rf_tuning.tex` | Random forest tuning with time-series cross-validation | 4.5 |
 | `figures/M_model_comparison.png` | RMSE on 2014 of M1–M4 | 4.6 |
-| `tables/T_M_error_by_band.tex` | Error of M3 and M4 by discount band | 4.7 |
+| `tables/T_M_error_by_band.tex` | Error of M3 and M4 by discount band (same five bands as the EDA, J4: 0, 1–20, 21–40, 41–60, >60%) | 4.7 |
 | `figures/M_variable_importance.png` | Permutation importance (random forest) | 5.2 |
 | `figures/M_loss_matrix.png` | 2×2 table: will the line lose money? (M3, 2014) | 6 |
 | `tables/T_M_model_results.tex` | RMSE, MAE and R² of all margin models (M1–M5) | 7.1 |
