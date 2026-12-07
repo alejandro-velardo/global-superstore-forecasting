@@ -13,7 +13,7 @@ All files are produced by the notebooks (run them again and they are overwritten
 
 | File | What it shows | Notebook section |
 |---|---|---|
-| `figures/M_correlations.png` | Spearman correlations, 2011–2013 (only the discount is strongly related to the margin) | 2.1 |
+| `figures/M_correlations.png` | Pearson correlations (same method as the EDA, J3), 2011–2013 (only the discount is strongly related to the margin) | 2.1 |
 | `figures/M_margin_vs_discount.png` | Mean margin per line by discount level; losses from about 30% | 2.2 |
 | `figures/M_slope_by_subcategory.png` | Discount slope by sub-category with 95% CI (discount × sub-category interaction) | 2.3 |
 | `tables/T_M_preprocessing.tex` | Encoding and scaling of each group of variables | 3.3 |
