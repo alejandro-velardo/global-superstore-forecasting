@@ -11,6 +11,21 @@ All files are produced by the notebooks (run them again and they are overwritten
 
 ## Q3 — Margin model (`notebooks/03_margin_model.ipynb`)
 
+**Avoid repeating the EDA in the report.** Three figures of section 2 recompute EDA results on the training years only (needed
+so that the model decisions do not use 2014). In the report, show the EDA figure and cite it from the model section; keep the
+`M_` version for the notebook (or an appendix):
+
+| Model decision | Show in the report | Not repeated in the report |
+|---|---|---|
+| Predictors of the linear models | J3 `correlation_matrix.png` (Judith) | `M_correlations.png` |
+| Discount squared | P1 `margin_vs_discount.png` (Paula) | `M_margin_vs_discount.png` |
+| Discount × sub-category interaction | P2 `slope_by_subcategory.png` (Paula) | `M_slope_by_subcategory.png` |
+
+Other EDA results used in the text of the model section: J4 discount bands (`T_M_error_by_band` uses the same five bands),
+J2/J4 (Tables and EMEA, compared with the variable importance) and P4 (discounts do not sell more units, used in the
+conclusion for the client).
+
+
 | File | What it shows | Notebook section |
 |---|---|---|
 | `figures/M_correlations.png` | Pearson correlations (same method as the EDA, J3), 2011–2013 (only the discount is strongly related to the margin) | 2.1 |
