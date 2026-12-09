@@ -96,7 +96,7 @@ def _cell(v, decimals: int) -> str:
 
 
 def save_table(df: pd.DataFrame, name: str, caption: str, label: str, decimals=2,
-               best: dict | None = None, index: bool = True, note: str = "", align: str | None = None) -> str:
+               best: dict | None = None, index: bool = True, note: str = "", align: str | None = None) -> None:
     """Write a booktabs LaTeX table to reports/tables/<name>.tex, ready to \\input in Overleaf.
 
     decimals: one number for all columns or a dict {column: decimals}.
@@ -123,6 +123,6 @@ def save_table(df: pd.DataFrame, name: str, caption: str, label: str, decimals=2
         lines.append(rf"\par\smallskip\parbox{{0.9\linewidth}}{{\footnotesize {note}}}")
     lines.append(r"\end{table}")
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
-    tex = "\n".join(lines) + "\n"
-    (TABLES_DIR / f"{name}.tex").write_text(tex, encoding="utf-8")
-    return tex
+    path = TABLES_DIR / f"{name}.tex"
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"Table saved: reports/tables/{path.name}")
