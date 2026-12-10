@@ -32,12 +32,12 @@ conclusion for the client).
 | `figures/M_margin_vs_discount.png` | Mean margin per line by discount level; losses from about 30% | 2.2 |
 | `figures/M_slope_by_subcategory.png` | Discount slope by sub-category with 95% CI (discount × sub-category interaction) | 2.3 |
 | `tables/T_M_preprocessing.tex` | Encoding and scaling of each group of variables | 3.3 |
-| `tables/T_M_rf_tuning.tex` | Random forest tuning with time-series cross-validation | 4.4 |
-| `figures/M_model_comparison.png` | RMSE on 2014 of M1–M4 | 4.5 |
+| `tables/T_M_rf_tuning.tex` | Random forest tuning with time-series cross-validation | 4.3 |
+| `figures/M_model_comparison.png` | RMSE on 2014 of M1–M3 | 4.4 |
 | `figures/M_variable_importance.png` | Permutation importance (random forest) | 5 |
-| `figures/M_loss_matrix.png` | 2×2 table: will the line lose money? (M3, 2014) | 6 |
-| `tables/T_M_model_results.tex` | RMSE, MAE and R² of M1–M4 (M5 only mentioned in the text) | 4.5 |
-| `tables/T_M_loss_classification.tex` | Loss yes/no: M3, M4 and the logistic regression M6 (correct, losses detected, false alarms, ROC AUC) | 7.2 |
+| `figures/M_loss_matrix.png` | 2×2 table: will the line lose money? (M2, linear model, 2014) | 6 |
+| `tables/T_M_model_results.tex` | RMSE, MAE and R² of M1–M3 | 4.4 |
+| `tables/T_M_loss_classification.tex` | Loss yes/no: M2, M3 and the logistic regression M4 (correct, losses detected, false alarms, ROC AUC) | 7 |
 
 ## Q4 — Sales forecast (`notebooks/backup_alejandro/04_sales_forecast.ipynb`, provisional backup)
 
