@@ -21,7 +21,7 @@ so that the model decisions do not use 2014). In the report, show the EDA figure
 | Discount squared | P1 `margin_vs_discount.png` (Paula) | `M_margin_vs_discount.png` |
 | Discount × sub-category interaction | P2 `slope_by_subcategory.png` (Paula) | `M_slope_by_subcategory.png` |
 
-Other EDA results used in the text of the model section: J4 discount bands (`T_M_error_by_band` uses the same five bands),
+Other EDA results used in the text of the model section:
 J2/J4 (Tables and EMEA, compared with the variable importance) and P4 (discounts do not sell more units, used in the
 conclusion for the client).
 
@@ -32,13 +32,12 @@ conclusion for the client).
 | `figures/M_margin_vs_discount.png` | Mean margin per line by discount level; losses from about 30% | 2.2 |
 | `figures/M_slope_by_subcategory.png` | Discount slope by sub-category with 95% CI (discount × sub-category interaction) | 2.3 |
 | `tables/T_M_preprocessing.tex` | Encoding and scaling of each group of variables | 3.3 |
-| `tables/T_M_rf_tuning.tex` | Random forest tuning with time-series cross-validation | 4.5 |
-| `figures/M_model_comparison.png` | RMSE on 2014 of M1–M4 | 4.6 |
-| `tables/T_M_error_by_band.tex` | Error of M3 and M4 by discount band (same five bands as the EDA, J4: 0, 1–20, 21–40, 41–60, >60%) | 4.7 |
-| `figures/M_variable_importance.png` | Permutation importance (random forest) | 5.2 |
+| `tables/T_M_rf_tuning.tex` | Random forest tuning with time-series cross-validation | 4.4 |
+| `figures/M_model_comparison.png` | RMSE on 2014 of M1–M4 | 4.5 |
+| `figures/M_variable_importance.png` | Permutation importance (random forest) | 5 |
 | `figures/M_loss_matrix.png` | 2×2 table: will the line lose money? (M3, 2014) | 6 |
-| `tables/T_M_model_results.tex` | RMSE, MAE and R² of all margin models (M1–M5) | 7.1 |
-| `tables/T_M_loss_classification.tex` | Loss yes/no: correct, losses detected, false alarms, ROC AUC | 7.2 |
+| `tables/T_M_model_results.tex` | RMSE, MAE and R² of M1–M4 (M5 only mentioned in the text) | 4.5 |
+| `tables/T_M_loss_classification.tex` | Loss yes/no: M3, M4 and the logistic regression M6 (correct, losses detected, false alarms, ROC AUC) | 7.2 |
 
 ## Q4 — Sales forecast (`notebooks/backup_alejandro/04_sales_forecast.ipynb`, provisional backup)
 
