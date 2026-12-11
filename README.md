@@ -1,116 +1,53 @@
 # Global Superstore — Retail Analytics & Profitability Forecasting
 
-UAB · Master in Modelling for Science and Engineering · Python Module · Applied Data Science Project (2026–2027)
-Topic #18 — **Time-Series / Supervised Regression** · Deadline: **9 December 2026, 23:59**
+UAB · Master's Degree in Modelling for Science and Engineering · Research and Innovation, Python module.
 
-> Build an automated data pipeline to parse order dates, calculate profit margins and aggregate discount
-> impacts. Construct predictive regression/forecasting models, theoretically analysing discount interaction
-> terms and seasonal trends.
+A consultancy-style study of a fictional global retailer, using the public *Global Superstore* dataset
+(51,290 order lines, 2011–2014). It answers four client questions:
 
-## Research questions (draft — refine as a team)
+1. Where does the company lose money?
+2. Are discounts worth it?
+3. Can we tell, before accepting it, whether an order will be profitable? (margin model)
+4. How much will we sell next year? (sales forecast)
 
-1. **Forecasting:** How well can weekly/monthly sales (and profit) per Market × Category be forecast, and
-   do ML models with lag/calendar features beat naive and seasonal-naive baselines?
-2. **Discount effects:** Is the effect of discount on profit linear, and does it differ by Category /
-   Sub-Category / Region (interaction terms)? Is there a discount threshold where orders become loss-making?
-3. **Seasonality:** Which seasonal patterns (month, quarter, Q4 peak) drive demand, and are they stable
-   across markets?
+The full report (PDF) explains the methods and results.
 
-## Repository layout
+## Set-up
 
-```
-.
-├── data/
-│   ├── raw/          # original Kaggle files (git-ignored, never edited)
-│   ├── interim/      # cleaned order-level data (parquet)
-│   └── processed/    # model-ready panels (parquet)
-├── notebooks/        # numbered, narrative notebooks — import logic from src/, keep them thin
-│   ├── 01_data_audit.ipynb
-│   ├── 02_eda.ipynb
-│   └── 03_modelling.ipynb
-├── src/superstore/   # importable package: all reusable, tested logic lives here
-│   ├── config.py           # paths, constants, random seed
-│   ├── data/load.py        # robust CSV/XLSX loader, column normalisation, date parsing
-│   ├── data/clean.py       # audit, cleaning, derived fields (margin, ship days, outlier flags)
-│   ├── features/build.py   # time-series aggregation, calendar, lag/rolling, discount interactions
-│   ├── evaluation/cv.py    # expanding-window time-series cross-validation
-│   ├── evaluation/metrics.py
-│   ├── models/baselines.py # naive, seasonal-naive, moving-average
-│   ├── models/train.py     # candidate models + CV experiment runner
-│   └── viz/plots.py        # shared plotting style and helpers
-├── scripts/          # CLI entry points (download → make dataset → run experiments)
-├── tests/            # pytest unit tests on synthetic data
-├── models/           # serialized models (git-ignored)
-├── reports/
-│   ├── figures/      # exported figures used in the report
-│   └── manuscript/   # LaTeX report (final PDF goes here)
-└── docs/
-    ├── ai_usage_log.md     # running log for the mandatory GenAI declaration
-    └── contributions.md    # who did what (required report section)
-```
-
-## Setup
-
-Requires Python ≥ 3.10.
+Requires Python 3.10 or later.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt    # also installs this repo as an editable package (src/superstore)
+pip install -r requirements.txt    # also installs the project code (src/superstore) as a package
 ```
 
-Or simply `make setup`.
+Download `Global_Superstore2.csv` from Kaggle and place it in `data/raw/` (the raw data are not stored in
+the repository). Optionally, run `pytest` to check the loading and cleaning code.
 
-## Data
+## Run the notebooks in this order
 
-Download the Superstore dataset from Kaggle (the link in the assignment PDF) and put the CSV/XLSX in
-`data/raw/`. Either do it manually or, with a Kaggle API token in `~/.kaggle/kaggle.json`:
+| Notebook | What it does |
+|---|---|
+| `notebooks/01_data_audit.ipynb` | Data audit, cleaning and new variables. Creates `data/interim/orders.parquet`, used by the EDA notebooks. **Run it first.** |
+| `notebooks/02_eda_judit.ipynb` | General overview, correlations, losses and price increases (Q1) |
+| `notebooks/02_eda.ipynb` | Discounts, seasonality and urgent shipments (Q2) |
+| `notebooks/03_margin_model.ipynb` | Margin model (Q3): baseline, linear regression, random forest and a loss classifier |
 
-```bash
-python scripts/download_data.py --dataset <owner>/<dataset-slug>
+Each notebook runs from top to bottom with *Run all*. The random seed is fixed (`random_state = 42`).
+Figures are saved in `reports/figures/` and model tables in `reports/tables/`.
+
+## Repository layout
+
 ```
-
-The loader auto-detects the file, encoding (UTF-8 / Latin-1) and date format (day-first vs month-first),
-and normalises column names to `snake_case`, so both the *Sample Superstore* and the *Global Superstore*
-variants work. See `data/README.md`.
-
-## Pipeline
-
-```bash
-make data      # raw → data/interim/orders.parquet → data/processed/panel.parquet
-make train     # baselines vs ML models with time-series CV → reports/cv_results.csv
-make test      # unit tests
-make lint      # ruff
+data/            raw/ (Kaggle file, not in git), interim/, processed/
+notebooks/       one notebook per analysis
+src/superstore/  shared code: loading, cleaning, features, models, evaluation, figure style
+tests/           automatic tests (pytest)
+reports/         figures/ and tables/ used in the report
+docs/            shared style prompt used with generative AI
 ```
-
-Every step is also callable from Python, e.g.
-
-```python
-from superstore.data.load import load_raw
-from superstore.data.clean import clean_orders
-from superstore.features.build import build_panel
-
-orders = clean_orders(load_raw())
-panel = build_panel(orders, freq="MS", group_cols=["market", "category"], target="sales")
-```
-
-## Conventions
-
-- **Logic in `src/`, narrative in notebooks.** If a cell is copied twice, move it into a function.
-- **Vectorised pandas/numpy only** — no row-wise `apply`/loops over rows (it's graded).
-- **No leakage:** lags/rolling windows are always built on shifted data; splits are strictly temporal.
-- Fixed seed in `superstore.config.RANDOM_STATE`.
-- Branch per task (`feat/eda-discounts`, `feat/lgbm`), small PRs, one reviewer.
-- Log every meaningful GenAI interaction in `docs/ai_usage_log.md` *as you go*.
-- Save report figures with `superstore.viz.plots.save_fig(fig, "name")` → `reports/figures/`.
 
 ## Team
 
-| Member | Main role |
-|---|---|
-| Alejandro Velardo | _TBD_ |
-| _Member 2_ | _TBD_ |
-| _Member 3_ | _TBD_ |
-| _Member 4_ | _TBD_ |
-
-Instructor access: add **victor.navas@uab.cat** (or his GitHub/GitLab user) to the private repository.
+Paula Plana · Judit Serralta · Mireia Folch · Alejandro Velardo
