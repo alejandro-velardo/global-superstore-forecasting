@@ -39,13 +39,9 @@ conclusion for the client).
 | `tables/T_M_model_results.tex` | RMSE, MAE and R² of M1–M3 | 4.4 |
 | `tables/T_M_loss_classification.tex` | Loss yes/no: M2, M3 and the logistic regression M4 (correct, losses detected, false alarms, ROC AUC) | 7 |
 
-## Q4 — Sales forecast (`notebooks/backup_alejandro/04_sales_forecast.ipynb`, provisional backup)
+## Q4 — Sales forecast (`notebooks/04_sales_forecast.ipynb`)
 
 | File | What it shows | Notebook section |
 |---|---|---|
-| `tables/T_F_yearly_sales.tex` | Total sales per year and growth | 1 |
-| `figures/F_monthly_sales.png` | Monthly sales, one line per year (trend and seasonality) | 2 |
-| `tables/T_F_gb_tuning.tex` | Gradient boosting settings (train 2012, validate 2013) | 4.3 |
-| `tables/T_F_results.tex` | MAE, RMSE and MAPE of the three forecasts on 2014 | 5 |
-| `figures/F_forecast_2014.png` | Forecasts vs actual sales of 2014 | 5 |
-| `figures/F_model_errors.png` | MAPE of each forecast | 5 |
+| `figures/F_forecast_2014_alejandro.png` | Monthly sales forecasts vs actual sales of 2014 | 3.7 |
+| `figures/F_profit_forecast_2014_alejandro.png` | Monthly profit forecasts vs actual profit of 2014 | 4.3 |

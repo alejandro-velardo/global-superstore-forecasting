@@ -33,6 +33,7 @@ the repository). Optionally, run `pytest` to check the loading and cleaning code
 | `notebooks/02_eda_judit.ipynb` | General overview, correlations, losses and price increases (Q1) |
 | `notebooks/02_eda.ipynb` | Discounts, seasonality and urgent shipments (Q2) |
 | `notebooks/03_margin_model.ipynb` | Margin model (Q3): baseline, linear regression, random forest and a loss classifier |
+| `notebooks/04_sales_forecast.ipynb` | Sales forecast (Q4): seasonal naive, regression with trend and month, gradient boosting and Holt-Winters; also profit and sales by category |
 
 Each notebook runs from top to bottom with *Run all*. The random seed is fixed (`random_state = 42`).
 Figures are saved in `reports/figures/` and model tables in `reports/tables/`.
